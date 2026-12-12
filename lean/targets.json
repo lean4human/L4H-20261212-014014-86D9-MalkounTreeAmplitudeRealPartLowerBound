@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014014-86D9-MalkounTreeAmplitudeRealPartLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T=(V,E)$ be a finite simple undirected tree, where a tree is connected and acyclic. Its configuration space is\n\n$$C_T(\\mathbb R^3)=\\{x:V\\to\\mathbb R^3\\mid x(u)\\ne x(v)\\text{ whenever }\\{u,v\\}\\in E\\}.$$\n\nFor $x\\in C_T(\\mathbb R^3)$, let $D_T=\\{(u,v)\\in V^2\\mid \\{u,v\\}\\in E\\}$ be the set of directed edges. For $e=(u,v)\\in D_T$, write $\\bar e=(v,u)$ and set $d_e=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$. Choose a unit vector $\\psi_e\\in\\mathbb C^2$ in the eigenspace with eigenvalue $1$ for the Pauli matrix combination in direction $d_e$. In coordinates this means\n\n$$\\begin{pmatrix}\nd_{e,3}&d_{e,1}-\\mathrm i d_{e,2}\\\\\nd_{e,1}+\\mathrm i d_{e,2}&-d_{e,3}\n\\end{pmatrix}\\psi_e=\\psi_e,\n\\qquad |\\psi_{e,1}|^2+|\\psi_{e,2}|^2=1.$$\n\nLet $P_T$ be the group of permutations of $D_T$ that preserve the first vertex of each directed edge, and let $E^+$ contain one of the two directed edges for each edge in $E$. With $\\omega(a,b)=a_1b_2-a_2b_1$, define the tree amplitude by\n\n$$A_T(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_T}\\prod_{e\\in E^+}\n\\omega(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\bar e)})}\n{\\displaystyle\\prod_{e\\in E^+}\\omega(\\psi_e,\\psi_{\\bar e})}.$$\n\nMalkoun's Conjecture C asserts that for every such tree $T$ and every $x\\in C_T(\\mathbb R^3)$,\n\n$$\\operatorname{Re}(A_T(x))\\ge 1.$$",
+          "title": "Malkoun’s real-part lower bound for tree amplitudes (Conjecture C)",
+          "value": "The conjecture asks whether the normalized amplitude has a uniform real-part lower bound over all configurations of each tree. It would imply the amplitude modulus bound and nonvanishing for trees."
+        },
+        "zh": {
+          "statement": "设 $T=(V,E)$ 为有限无向简单树，即连通且无圈的有限无向简单图。其构型空间为\n\n$$C_T(\\mathbb R^3)=\\{x:V\\to\\mathbb R^3\\mid \\{u,v\\}\\in E\\text{ 时 }x(u)\\ne x(v)\\}.$$\n\n给定 $x\\in C_T(\\mathbb R^3)$，记有向边集为 $D_T=\\{(u,v)\\in V^2\\mid \\{u,v\\}\\in E\\}$。对 $e=(u,v)\\in D_T$，记 $\\bar e=(v,u)$，并令 $d_e=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$。取单位向量 $\\psi_e\\in\\mathbb C^2$，使其属于沿 $d_e$ 方向的泡利矩阵线性组合的特征值 $1$ 的特征空间。坐标形式为\n\n$$\\begin{pmatrix}\nd_{e,3}&d_{e,1}-\\mathrm i d_{e,2}\\\\\nd_{e,1}+\\mathrm i d_{e,2}&-d_{e,3}\n\\end{pmatrix}\\psi_e=\\psi_e,\n\\qquad |\\psi_{e,1}|^2+|\\psi_{e,2}|^2=1.$$\n\n设 $P_T$ 是 $D_T$ 上逐条保持有向边起点的置换群。对 $E$ 中的每条边选取一个方向，所得有向边组成 $E^+$。令 $\\omega(a,b)=a_1b_2-a_2b_1$，并定义树振幅\n\n$$A_T(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_T}\\prod_{e\\in E^+}\n\\omega(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\bar e)})}\n{\\displaystyle\\prod_{e\\in E^+}\\omega(\\psi_e,\\psi_{\\bar e})}.$$\n\nMalkoun 的猜想 C 断言，对每棵这样的树 $T$ 和每个 $x\\in C_T(\\mathbb R^3)$，都有\n\n$$\\operatorname{Re}(A_T(x))\\ge 1.$$",
+          "title": "Malkoun 的树振幅实部下界猜想（猜想 C）",
+          "value": "本猜想询问每棵树的归一化振幅实部在全部允许构型上是否具有统一下界。它若成立，就会推出树振幅的模下界和处处非零性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "Section Three, page nine, Conjecture C, on the real part of the amplitude of a tree.",
+        "path": "README.md",
+        "prior_credit": "Joseph Malkoun posed Conjecture C and established it for stars in Proposition Four dot Three and for paths on two through five vertices in Theorem Four dot Four.",
+        "revision": "7771646b09fb746d10cf98369e7e46d90e884ac5",
+        "sha256": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961"
+      },
+      "state": "preparing",
+      "target_digest": "2bf6723b30bcc245c16a5d8ca7cb0ffd9f030823f1c6409634284e362f5b248f"
+    }
+  }
 }
