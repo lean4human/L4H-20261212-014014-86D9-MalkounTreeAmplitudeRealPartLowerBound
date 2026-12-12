@@ -24,6 +24,30 @@
           "value": "本猜想询问每棵树的归一化振幅实部在全部允许构型上是否具有统一下界。它若成立，就会推出树振幅的模下界和处处非零性。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes an empty vertex set. The singleton graph has no edges, so the unique empty permutation and empty products yield amplitude one. Nonadjacent positions may coincide even for a tree with edges.",
+        "correspondence": {
+          "conclusion": "The real part of the quotient of the sum of permuted edge contractions by the product of the unpermuted contractions is at least one.",
+          "correspondence": "Finite labels represent an arbitrary finite vertex set. Source-preserving permutations and the alternating pairings expand Equation Thirteen with the normalization of Equation Eight. Independence of phases and orientations makes the Lean choice of representatives valid.",
+          "definitions": "Section Two defines adjacent-point separation, the positive unit eigenspinors, the alternating pairing, and the amplitude obtained by a source-permutation sum followed by normalized edge contraction.",
+          "hypotheses": "The hypothesis is a finite undirected simple graph that is connected and acyclic, with each edge joining vertices sent to distinct points of real three-space.",
+          "reviewer": "site-review-vGWo8XK-sccyc3Sskg34pPTTv4zvi8dRXkrF7E0pAf4",
+          "scope": "This is Conjecture C for all trees. The general graph nonvanishing and modulus conjectures, and the real-part question for all connected graphs, have their own statements in the paper.",
+          "source_statement": "Section Three, page nine of Malkoun’s third arXiv version asks for a real-part lower bound of one for the amplitude at every allowed configuration of every tree."
+        },
+        "dependencies": "The Lean statement imports Mathlib and defines the normalized contraction inside the proposition. Its source definitions are in Section Two, pages three through six, in particular Equations Four, Five, Seven, Eight, Nine and Thirteen.",
+        "domains": "Vertices have finite labels, placements have three real coordinates, and each directed edge takes a pair of complex coordinates satisfying the unit and eigenvalue equations.",
+        "evidence": {
+          "audit_sha256": "b3862e4e263dab53cda8f9dc419f2bb8bd8aa99756a9b1fbb0d058c87d25ed65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1aabcb0bdb1f084944cc56a87fd813b55a43e45432b43b6153f83cda5ff96d23"
+        },
+        "nonvacuity": "Placing vertices at distinct points along one axis gives an allowed configuration for every finite tree. Each unit direction admits a unit spinor, and the reverse directions yield orthogonal eigenspaces.",
+        "preparer": "site-publication-7771646b09fb746d10cf98369e7e46d90e884ac5",
+        "reviewer": "site-review-vGWo8XK-sccyc3Sskg34pPTTv4zvi8dRXkrF7E0pAf4",
+        "source_sha256": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961",
+        "target_digest": "2bf6723b30bcc245c16a5d8ca7cb0ffd9f030823f1c6409634284e362f5b248f"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "7771646b09fb746d10cf98369e7e46d90e884ac5",
         "sha256": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2bf6723b30bcc245c16a5d8ca7cb0ffd9f030823f1c6409634284e362f5b248f"
     }
   }
