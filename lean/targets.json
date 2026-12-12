@@ -24,6 +24,30 @@
           "value": "本猜想询问每棵树的归一化振幅实部在全部允许构型上是否具有统一下界。它若成立，就会推出树振幅的模下界和处处非零性。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes the vertexless graph. A singleton has amplitude one from the unique empty permutation and empty products. Nonadjacent positions may coincide.",
+        "correspondence": {
+          "conclusion": "The real part of the normalized tree amplitude is greater than or equal to one at every admissible configuration.",
+          "correspondence": "Finite labels represent all finite vertex sets. The paper’s tensor symmetrization and edge contractions give the finite determinant sum in Lean. Reversal swaps adjacent endpoints and uses adjacency symmetry.",
+          "definitions": "Section Two supplies the configuration space, ordered edges, unit Pauli eigenvectors, the alternating determinant, the source symmetrizer and the normalized edge contraction.",
+          "hypotheses": "A simple graph with finitely many vertices is assumed connected and acyclic. Only edge endpoints must be placed at distinct points, and every directed edge admits the required unit spinor.",
+          "reviewer": "site-review-7Uw1vpyVod8ARnZfS4IwWKENHsICtk5IMX3a7yMIkfU",
+          "scope": "The target is Malkoun’s tree conjecture in Section Three. The all-connected-graphs extension in Section Six and the matrix conjecture in Section Four have their own scopes.",
+          "source_statement": "Conjecture C in Section Three on page nine asks for a real-part lower bound of one for every finite simple tree and every allowed configuration."
+        },
+        "dependencies": "The Lean target imports Mathlib. The correspondence uses the definitions and Equations One through Nine, Twelve and Thirteen of Section Two and the conjecture on page nine. Reversal uses symmetry of adjacency.",
+        "domains": "The graph is finite, simple and undirected. Its placements lie in real three-space and its edge spinors in complex two-space. The amplitude is complex and its real part is compared over the reals.",
+        "evidence": {
+          "audit_sha256": "1335df628e49ec9a26414c45cdb361d9f509fdbe9c0bbda55dd6c12bbfec2d91",
+          "owner_pull_request": 2,
+          "proposal_sha256": "c9a8c31733d9145c14f8b5d897ab14779dc07cb4a172a09e032bd52ac98323d6"
+        },
+        "nonvacuity": "Distinct labels give placements with all adjacent endpoints distinct. The normalized direction always supplies a unit eigenvector, and opposite directions give independent spinors and a nonzero denominator.",
+        "preparer": "site-publication-d95d1156f5f9a6494fc1d06cde7306614a8d2b6f",
+        "reviewer": "site-review-7Uw1vpyVod8ARnZfS4IwWKENHsICtk5IMX3a7yMIkfU",
+        "source_sha256": "da461605c83cf2106736796c4cdbe24a38cd7ee6845bf1d4a61d1b8ff74a3f19",
+        "target_digest": "d3c978fa8da044e9a8d1c6ec64bcca28df8056115281648500e4c50880846bff"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "d95d1156f5f9a6494fc1d06cde7306614a8d2b6f",
         "sha256": "da461605c83cf2106736796c4cdbe24a38cd7ee6845bf1d4a61d1b8ff74a3f19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d3c978fa8da044e9a8d1c6ec64bcca28df8056115281648500e4c50880846bff"
     }
   }
