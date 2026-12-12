@@ -31,11 +31,11 @@
         "locator": "Section Three, page nine, Conjecture C, on the real part of the amplitude of a tree.",
         "path": "README.md",
         "prior_credit": "Joseph Malkoun posed Conjecture C and established it for stars in Proposition Four dot Three and for paths on two through five vertices in Theorem Four dot Four.",
-        "revision": "7771646b09fb746d10cf98369e7e46d90e884ac5",
-        "sha256": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961"
+        "revision": "d95d1156f5f9a6494fc1d06cde7306614a8d2b6f",
+        "sha256": "da461605c83cf2106736796c4cdbe24a38cd7ee6845bf1d4a61d1b8ff74a3f19"
       },
       "state": "preparing",
-      "target_digest": "2bf6723b30bcc245c16a5d8ca7cb0ffd9f030823f1c6409634284e362f5b248f"
+      "target_digest": "d3c978fa8da044e9a8d1c6ec64bcca28df8056115281648500e4c50880846bff"
     }
   }
 }
