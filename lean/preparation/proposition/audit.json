@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness requires a vertex. A singleton is a tree, and its empty edge set makes the adjacent separation condition vacuous.",
+      "clause": "tree-and-configuration",
+      "conclusion": "The graph and placement hypotheses select the domain of the amplitude inequality stated later in the same proposition.",
+      "definitions": "A SimpleGraph on finite labels gives symmetric and irreflexive adjacency, and a function from three coordinate indices to the reals gives a point of real three-space.",
+      "dependencies": "Finite labels represent any finite vertex set after relabeling, which transports adjacency, configurations and directed edges bijectively.",
+      "hypotheses": "Connectedness and acyclicity describe the tree. The inequality of positions is required for each adjacent pair, so nonadjacent vertices can share positions.",
+      "nonvacuity": "For each finite labeling, place vertex i at its label on the first coordinate axis. Adjacent vertices have distinct labels and therefore distinct positions.",
+      "quantifiers": "The target ranges first over every natural size and every graph on that finite vertex set, then over every eligible placement of those vertices.",
+      "scope_and_credit": "Malkoun specifies the configuration space on page three and restricts the real-part inequality to finite simple trees in Conjecture C on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No directions are formed in an edgeless tree. Coinciding nonadjacent positions also require no direction for their pair.",
+      "clause": "directed-edges-and-unit-eigenvectors",
+      "conclusion": "The resulting unit spinors provide the inputs to both the permuted contractions and the unpermuted normalization in the amplitude.",
+      "definitions": "The subtype records ordered adjacent vertices. Reversal swaps the pair. The direction divides the endpoint difference by its Euclidean length and uses the displayed Pauli combination.",
+      "dependencies": "The display indices one, two and three correspond to Lean indices zero, one and two. The imaginary coefficient has the minus sign in the upper right and the plus sign in the lower left.",
+      "hypotheses": "Adjacent positions differ, giving positive length. Each spinor satisfies both rows of the eigenvalue-one equation and has squared Hermitian norm one.",
+      "nonvacuity": "The Pauli combination in any unit direction is Hermitian with eigenvalues one and minus one, so each directed edge admits a normalized eigenvector.",
+      "quantifiers": "Each adjacency contributes both directed edges. The proposition applies to every assignment of the specified unit eigenvectors to these edges.",
+      "scope_and_credit": "These are coordinate forms of Malkoun’s second-section definitions on pages three and four, including Equations One through Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For no edges the unique empty permutation gives one empty product in the sum. For one edge the source-preserving group is trivial and the two products coincide.",
+      "clause": "normalized-contraction",
+      "conclusion": "The numerator multiplies the pairings of the permuted spinors and sums those products. Division by the unpermuted product gives the normalized amplitude.",
+      "definitions": "The filter on permutations enforces source preservation. The smaller-label orientation selects one edge from each reverse pair. The alternating pairing takes the determinant of two spinors.",
+      "dependencies": "Expanding the source symmetrizer of Equation Nine before performing the contractions of Equation Thirteen gives the finite sum. Equation Eight supplies the denominator.",
+      "hypotheses": "The same orientation is used in both products. Every permuted entry comes from the fixed assignment of normalized directed-edge spinors.",
+      "nonvacuity": "The identity permutation always belongs to the sum. Each unpermuted pairing of the two orthogonal unit spinors is nonzero, so its product is nonzero.",
+      "quantifiers": "The outer finite sum includes all directed-edge permutations preserving every first endpoint. Each product uses one direction for every undirected edge.",
+      "scope_and_credit": "The expansion gives Malkoun’s amplitude in Section Two, whose Equation Thirteen agrees with Equation Twelve. The permutation sum has unit coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no edges, phases and orientation choices are empty and both products have empty value one.",
+      "clause": "well-defined-amplitude",
+      "conclusion": "The denominator is nonzero. Phase changes scale numerator and denominator by the same product, and reversing one preferred edge changes each by the same sign.",
+      "definitions": "Opposite directions negate the Pauli combination, hence the two chosen unit vectors lie in the opposite eigenspaces of one Hermitian matrix.",
+      "dependencies": "Every permutation uses all directed-edge spinors exactly once. Alternation gives the sign on reversing a contracted pair, both before and after permutation.",
+      "hypotheses": "The adjacent separation ensures that the two directions are defined. Unit normalization prevents a zero representative in either one-dimensional eigenspace.",
+      "nonvacuity": "For a tree with one edge, the opposite eigenspaces have orthogonal unit representatives and their determinant is nonzero.",
+      "quantifiers": "For each placement the invariance holds for all independent choices of unit eigenvector phases and each choice of an orientation for every edge.",
+      "scope_and_credit": "The nonzero denominator and phase invariance are explained at Equation Eight on page four. Orientation independence is stated with Equations Twelve and Thirteen on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a singleton the amplitude is one by empty products and the unique permutation. The weak inequality also includes equality on the one-edge tree.",
+      "clause": "conjecture-c-bound",
+      "conclusion": "The Lean comparison places one below the real part of the normalized sum. This agrees with the weak lower bound in Conjecture C, including possible equality.",
+      "definitions": "The complex amplitude is the quotient of the source-permutation sum by the unpermuted normalization. The real projection of that quotient is a real number.",
+      "dependencies": "Well-definedness from Section Two allows the use of the chosen representatives and orientation. The matrix implication in Theorem Four point One has its own premise.",
+      "hypotheses": "The graph must be connected and acyclic and adjacent vertices must have distinct positions. The assigned spinors satisfy the displayed Pauli equations.",
+      "nonvacuity": "The singleton and the one-edge tree have eligible configurations, and the labeling construction gives eligible configurations for all the other finite trees.",
+      "quantifiers": "The inequality must hold for every finite tree and every allowed placement. Quantifying over the unit spinor assignments gives the same assertion because the ratio is invariant.",
+      "scope_and_credit": "Joseph Malkoun independently poses Conjecture C on page nine. His star and short-path results apply to the graph classes stated in Section Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1aabcb0bdb1f084944cc56a87fd813b55a43e45432b43b6153f83cda5ff96d23",
+  "repository": "lean4human/L4H-20261212-014014-86D9-MalkounTreeAmplitudeRealPartLowerBound",
+  "reviewer_operation": "site-review-vGWo8XK-sccyc3Sskg34pPTTv4zvi8dRXkrF7E0pAf4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture C on page nine is one universally quantified weak inequality. The frozen source and Lean target cover its full tree and placement domain, the directed edges and unit Pauli eigenspinors of pages three and four, the source-permutation sum, the alternating edge contraction and its normalization on pages four through six, and the final real-part comparison. Phase and orientation invariance explain why the quantified spinor choices and the chosen orientation give the same amplitude as in the paper. The source attributes the conjecture and the specified star and short-path cases to Joseph Malkoun.",
+  "source_digest": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961",
+  "target_id": "proposition"
+}

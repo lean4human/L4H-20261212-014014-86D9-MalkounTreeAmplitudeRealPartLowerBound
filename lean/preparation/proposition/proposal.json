@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T=(V,E)$ be a finite simple undirected tree, where a tree is connected and acyclic. Its configuration space is\n\n$$C_T(\\mathbb R^3)=\\{x:V\\to\\mathbb R^3\\mid x(u)\\ne x(v)\\text{ whenever }\\{u,v\\}\\in E\\}.$$",
+      "id": "tree-and-configuration",
+      "lean_fragment": "    ∀ (n : ℕ) (T : SimpleGraph (Fin n)), T.Connected → T.IsAcyclic →\n      ∀ x : Fin n → Fin 3 → ℝ, (∀ i j, T.Adj i j → x i ≠ x j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in C_T(\\mathbb R^3)$, let $D_T=\\{(u,v)\\in V^2\\mid \\{u,v\\}\\in E\\}$ be the set of directed edges. For $e=(u,v)\\in D_T$, write $\\bar e=(v,u)$ and set $d_e=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$. Choose a unit vector $\\psi_e\\in\\mathbb C^2$ in the eigenspace with eigenvalue $1$ for the Pauli matrix combination in direction $d_e$. In coordinates this means\n\n$$\\begin{pmatrix}\nd_{e,3}&d_{e,1}-\\mathrm i d_{e,2}\\\\\nd_{e,1}+\\mathrm i d_{e,2}&-d_{e,3}\n\\end{pmatrix}\\psi_e=\\psi_e,\n\\qquad |\\psi_{e,1}|^2+|\\psi_{e,2}|^2=1.$$",
+      "id": "directed-edges-and-unit-eigenvectors",
+      "lean_fragment": "        let DirectedEdge := {e : Fin n × Fin n // T.Adj e.1 e.2}\n        let reverse : DirectedEdge → DirectedEdge := fun e =>\n          ⟨(e.val.2, e.val.1), T.symm e.property⟩\n        let direction : DirectedEdge → Fin 3 → ℝ := fun e =>\n          let d : Fin 3 → ℝ := fun k => x e.val.2 k - x e.val.1 k\n          let length := Real.sqrt (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2)\n          fun k => d k / length\n        let isUnitSpinor : (Fin 3 → ℝ) → (ℂ × ℂ) → Prop := fun v ψ =>\n          let a : ℂ := v 0\n          let b : ℂ := v 1\n          let c : ℂ := v 2\n          Complex.normSq ψ.1 + Complex.normSq ψ.2 = 1 ∧\n            c * ψ.1 + (a - Complex.I * b) * ψ.2 = ψ.1 ∧\n            (a + Complex.I * b) * ψ.1 - c * ψ.2 = ψ.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_T$ be the group of permutations of $D_T$ that preserve the first vertex of each directed edge, and let $E^+$ contain one of the two directed edges for each edge in $E$. With $\\omega(a,b)=a_1b_2-a_2b_1$, define the tree amplitude by\n\n$$A_T(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_T}\\prod_{e\\in E^+}\n\\omega(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\bar e)})}\n{\\displaystyle\\prod_{e\\in E^+}\\omega(\\psi_e,\\psi_{\\bar e})}.$$",
+      "id": "normalized-contraction",
+      "lean_fragment": "        let omega : (ℂ × ℂ) → (ℂ × ℂ) → ℂ :=\n          fun u v => u.1 * v.2 - u.2 * v.1\n        let orientedEdges : Finset DirectedEdge :=\n          Finset.univ.filter fun e => e.val.1 < e.val.2\n        let sourcePermutations : Finset (Equiv.Perm DirectedEdge) :=\n          Finset.univ.filter fun σ =>\n            ∀ e : DirectedEdge, (σ e).val.1 = e.val.1\n        ∀ ψ : DirectedEdge → ℂ × ℂ,\n          (∀ e, isUnitSpinor (direction e) (ψ e)) →\n            let numerator := sourcePermutations.sum fun σ =>\n              orientedEdges.prod fun e => omega (ψ (σ e)) (ψ (σ (reverse e)))\n            let denominator := orientedEdges.prod fun e => omega (ψ e) (ψ (reverse e))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nonadjacent vertices may coincide. For each directed edge $e$, the vectors $\\psi_e$ and $\\psi_{\\bar e}$ lie in the two distinct eigenspaces of the same Hermitian matrix for direction $d_e$, so the denominator is nonzero. The ratio is independent of the unit eigenvector phases and the chosen edge orientations.",
+      "id": "well-defined-amplitude",
+      "lean_fragment": "            let numerator := sourcePermutations.sum fun σ =>\n              orientedEdges.prod fun e => omega (ψ (σ e)) (ψ (σ (reverse e)))\n            let denominator := orientedEdges.prod fun e => omega (ψ e) (ψ (reverse e))\n            1 ≤ (numerator / denominator).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Malkoun's Conjecture C asserts that for every such tree $T$ and every $x\\in C_T(\\mathbb R^3)$,\n\n$$\\operatorname{Re}(A_T(x))\\ge 1.$$",
+      "id": "conjecture-c-bound",
+      "lean_fragment": "        ∀ ψ : DirectedEdge → ℂ × ℂ,\n          (∀ e, isUnitSpinor (direction e) (ψ e)) →\n            let numerator := sourcePermutations.sum fun σ =>\n              orientedEdges.prod fun e => omega (ψ (σ e)) (ψ (σ (reverse e)))\n            let denominator := orientedEdges.prod fun e => omega (ψ e) (ψ (reverse e))\n            1 ≤ (numerator / denominator).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7771646b09fb746d10cf98369e7e46d90e884ac5",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the normalized tensor contraction as a finite sum of products of alternating pairings. The lower bound would imply the modulus bound and nonvanishing for trees.",
+      "credit": "Joseph Malkoun posed Conjecture C in Section Three of the third arXiv version. In Section Four he proves the bound for stars and for paths with two to five vertices.",
+      "motivation": "Malkoun extends the Atiyah configuration problem to finite simple graphs and asks whether amplitudes of trees have real part at least one for every allowed placement.",
+      "statement": "Let $T=(V,E)$ be a finite simple undirected tree, where a tree is connected and acyclic. Its configuration space is\n\n$$C_T(\\mathbb R^3)=\\{x:V\\to\\mathbb R^3\\mid x(u)\\ne x(v)\\text{ whenever }\\{u,v\\}\\in E\\}.$$\n\nFor $x\\in C_T(\\mathbb R^3)$, let $D_T=\\{(u,v)\\in V^2\\mid \\{u,v\\}\\in E\\}$ be the set of directed edges. For $e=(u,v)\\in D_T$, write $\\bar e=(v,u)$ and set $d_e=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$. Choose a unit vector $\\psi_e\\in\\mathbb C^2$ in the eigenspace with eigenvalue $1$ for the Pauli matrix combination in direction $d_e$. In coordinates this means\n\n$$\\begin{pmatrix}\nd_{e,3}&d_{e,1}-\\mathrm i d_{e,2}\\\\\nd_{e,1}+\\mathrm i d_{e,2}&-d_{e,3}\n\\end{pmatrix}\\psi_e=\\psi_e,\n\\qquad |\\psi_{e,1}|^2+|\\psi_{e,2}|^2=1.$$\n\nLet $P_T$ be the group of permutations of $D_T$ that preserve the first vertex of each directed edge, and let $E^+$ contain one of the two directed edges for each edge in $E$. With $\\omega(a,b)=a_1b_2-a_2b_1$, define the tree amplitude by\n\n$$A_T(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_T}\\prod_{e\\in E^+}\n\\omega(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\bar e)})}\n{\\displaystyle\\prod_{e\\in E^+}\\omega(\\psi_e,\\psi_{\\bar e})}.$$\n\nMalkoun's Conjecture C asserts that for every such tree $T$ and every $x\\in C_T(\\mathbb R^3)$,\n\n$$\\operatorname{Re}(A_T(x))\\ge 1.$$",
+      "title": "Malkoun’s real-part lower bound for tree amplitudes (Conjecture C)"
+    },
+    "zh": {
+      "contribution": "Lean 目标把归一化张量收缩写成有限个交替配对乘积的和。若猜想成立，树振幅的模也至少为一，因此处处非零。",
+      "credit": "Joseph Malkoun 在该预印本第三版的第三节提出猜想 C，并在第四节证明了星形树与二至五顶点路径的情形。",
+      "motivation": "Malkoun 将 Atiyah 构型问题推广到有限简单图，并询问每棵树在所有允许构型中的振幅实部是否至少为一。",
+      "statement": "设 $T=(V,E)$ 为有限无向简单树，即连通且无圈的有限无向简单图。其构型空间为\n\n$$C_T(\\mathbb R^3)=\\{x:V\\to\\mathbb R^3\\mid \\{u,v\\}\\in E\\text{ 时 }x(u)\\ne x(v)\\}.$$\n\n给定 $x\\in C_T(\\mathbb R^3)$，记有向边集为 $D_T=\\{(u,v)\\in V^2\\mid \\{u,v\\}\\in E\\}$。对 $e=(u,v)\\in D_T$，记 $\\bar e=(v,u)$，并令 $d_e=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$。取单位向量 $\\psi_e\\in\\mathbb C^2$，使其属于沿 $d_e$ 方向的泡利矩阵线性组合的特征值 $1$ 的特征空间。坐标形式为\n\n$$\\begin{pmatrix}\nd_{e,3}&d_{e,1}-\\mathrm i d_{e,2}\\\\\nd_{e,1}+\\mathrm i d_{e,2}&-d_{e,3}\n\\end{pmatrix}\\psi_e=\\psi_e,\n\\qquad |\\psi_{e,1}|^2+|\\psi_{e,2}|^2=1.$$\n\n设 $P_T$ 是 $D_T$ 上逐条保持有向边起点的置换群。对 $E$ 中的每条边选取一个方向，所得有向边组成 $E^+$。令 $\\omega(a,b)=a_1b_2-a_2b_1$，并定义树振幅\n\n$$A_T(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_T}\\prod_{e\\in E^+}\n\\omega(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\bar e)})}\n{\\displaystyle\\prod_{e\\in E^+}\\omega(\\psi_e,\\psi_{\\bar e})}.$$\n\nMalkoun 的猜想 C 断言，对每棵这样的树 $T$ 和每个 $x\\in C_T(\\mathbb R^3)$，都有\n\n$$\\operatorname{Re}(A_T(x))\\ge 1.$$",
+      "title": "Malkoun 的树振幅实部下界猜想（猜想 C）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014014-86D9-MalkounTreeAmplitudeRealPartLowerBound",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes an empty vertex set. The singleton graph has no edges, so the unique empty permutation and empty products yield amplitude one. Nonadjacent positions may coincide even for a tree with edges.",
+    "correspondence": {
+      "conclusion": "The real part of the quotient of the sum of permuted edge contractions by the product of the unpermuted contractions is at least one.",
+      "correspondence": "Finite labels represent an arbitrary finite vertex set. Source-preserving permutations and the alternating pairings expand Equation Thirteen with the normalization of Equation Eight. Independence of phases and orientations makes the Lean choice of representatives valid.",
+      "definitions": "Section Two defines adjacent-point separation, the positive unit eigenspinors, the alternating pairing, and the amplitude obtained by a source-permutation sum followed by normalized edge contraction.",
+      "hypotheses": "The hypothesis is a finite undirected simple graph that is connected and acyclic, with each edge joining vertices sent to distinct points of real three-space.",
+      "reviewer": "site-review-vGWo8XK-sccyc3Sskg34pPTTv4zvi8dRXkrF7E0pAf4",
+      "scope": "This is Conjecture C for all trees. The general graph nonvanishing and modulus conjectures, and the real-part question for all connected graphs, have their own statements in the paper.",
+      "source_statement": "Section Three, page nine of Malkoun’s third arXiv version asks for a real-part lower bound of one for the amplitude at every allowed configuration of every tree."
+    },
+    "dependencies": "The Lean statement imports Mathlib and defines the normalized contraction inside the proposition. Its source definitions are in Section Two, pages three through six, in particular Equations Four, Five, Seven, Eight, Nine and Thirteen.",
+    "domains": "Vertices have finite labels, placements have three real coordinates, and each directed edge takes a pair of complex coordinates satisfying the unit and eigenvalue equations.",
+    "nonvacuity": "Placing vertices at distinct points along one axis gives an allowed configuration for every finite tree. Each unit direction admits a unit spinor, and the reverse directions yield orthogonal eigenspaces.",
+    "preparer": "site-publication-7771646b09fb746d10cf98369e7e46d90e884ac5",
+    "reviewer": "site-review-vGWo8XK-sccyc3Sskg34pPTTv4zvi8dRXkrF7E0pAf4",
+    "source_sha256": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961",
+    "target_digest": "2bf6723b30bcc245c16a5d8ca7cb0ffd9f030823f1c6409634284e362f5b248f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "Section Three, page nine, Conjecture C, on the real part of the amplitude of a tree.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun posed Conjecture C and established it for stars in Proposition Four dot Three and for paths on two through five vertices in Theorem Four dot Four.",
+    "revision": "7771646b09fb746d10cf98369e7e46d90e884ac5",
+    "sha256": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961"
+  },
+  "source_digest": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961",
+  "sources": {
+    "README.md": {
+      "sha256": "b1f214953ff8f0f09bd66812b3ff9ddf67c158a332ac96a16ec7beddcfb3b961"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (T : SimpleGraph (Fin n)), T.Connected → T.IsAcyclic →\n      ∀ x : Fin n → Fin 3 → ℝ, (∀ i j, T.Adj i j → x i ≠ x j) →\n        let DirectedEdge := {e : Fin n × Fin n // T.Adj e.1 e.2}\n        let reverse : DirectedEdge → DirectedEdge := fun e =>\n          ⟨(e.val.2, e.val.1), T.symm e.property⟩\n        let direction : DirectedEdge → Fin 3 → ℝ := fun e =>\n          let d : Fin 3 → ℝ := fun k => x e.val.2 k - x e.val.1 k\n          let length := Real.sqrt (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2)\n          fun k => d k / length\n        let isUnitSpinor : (Fin 3 → ℝ) → (ℂ × ℂ) → Prop := fun v ψ =>\n          let a : ℂ := v 0\n          let b : ℂ := v 1\n          let c : ℂ := v 2\n          Complex.normSq ψ.1 + Complex.normSq ψ.2 = 1 ∧\n            c * ψ.1 + (a - Complex.I * b) * ψ.2 = ψ.1 ∧\n            (a + Complex.I * b) * ψ.1 - c * ψ.2 = ψ.2\n        let omega : (ℂ × ℂ) → (ℂ × ℂ) → ℂ :=\n          fun u v => u.1 * v.2 - u.2 * v.1\n        let orientedEdges : Finset DirectedEdge :=\n          Finset.univ.filter fun e => e.val.1 < e.val.2\n        let sourcePermutations : Finset (Equiv.Perm DirectedEdge) :=\n          Finset.univ.filter fun σ =>\n            ∀ e : DirectedEdge, (σ e).val.1 = e.val.1\n        ∀ ψ : DirectedEdge → ℂ × ℂ,\n          (∀ e, isUnitSpinor (direction e) (ψ e)) →\n            let numerator := sourcePermutations.sum fun σ =>\n              orientedEdges.prod fun e => omega (ψ (σ e)) (ψ (σ (reverse e)))\n            let denominator := orientedEdges.prod fun e => omega (ψ e) (ψ (reverse e))\n            1 ≤ (numerator / denominator).re\n",
+    "state": "preparing",
+    "target_digest": "2bf6723b30bcc245c16a5d8ca7cb0ffd9f030823f1c6409634284e362f5b248f"
+  },
+  "target_id": "proposition"
+}
