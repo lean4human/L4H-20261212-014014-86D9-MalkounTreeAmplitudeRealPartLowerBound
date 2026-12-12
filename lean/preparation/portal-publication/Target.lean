@@ -7,7 +7,7 @@ def wishpool_target_prop : Prop := by
       ∀ x : Fin n → Fin 3 → ℝ, (∀ i j, T.Adj i j → x i ≠ x j) →
         let DirectedEdge := {e : Fin n × Fin n // T.Adj e.1 e.2}
         let reverse : DirectedEdge → DirectedEdge := fun e =>
-          ⟨(e.val.2, e.val.1), T.symm e.property⟩
+          ⟨(e.val.2, e.val.1), SimpleGraph.Adj.symm e.property⟩
         let direction : DirectedEdge → Fin 3 → ℝ := fun e =>
           let d : Fin 3 → ℝ := fun k => x e.val.2 k - x e.val.1 k
           let length := Real.sqrt (d 0 ^ 2 + d 1 ^ 2 + d 2 ^ 2)
